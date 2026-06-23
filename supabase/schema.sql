@@ -116,14 +116,16 @@ CREATE POLICY "Allow anonymous read" ON activity_logs FOR SELECT USING (true);
 -- Policy: Allow anonymous insert for sensor_logs and activity_logs
 CREATE POLICY "Allow anonymous insert" ON sensor_logs FOR INSERT WITH CHECK (true);
 CREATE POLICY "Allow anonymous insert" ON activity_logs FOR INSERT WITH CHECK (true);
+CREATE POLICY "Allow anonymous insert" ON daily_summaries FOR INSERT WITH CHECK (true);
 
 -- Policy: Allow anonymous insert for room_status
 -- PENTING: Dibutuhkan agar UPSERT (Prefer: resolution=merge-duplicates) dari ESP32 bisa jalan
 -- Tanpa ini, HTTP POST ke room_status akan gagal dengan 403 RLS Violation
 CREATE POLICY "Allow anonymous insert" ON room_status FOR INSERT WITH CHECK (true);
 
--- Policy: Allow anonymous update for room_status
+-- Policy: Allow anonymous update for room_status and daily_summaries
 CREATE POLICY "Allow anonymous update" ON room_status FOR UPDATE USING (true);
+CREATE POLICY "Allow anonymous update" ON daily_summaries FOR UPDATE USING (true);
 
 -- ============================================
 -- 7. FUNCTIONS
@@ -187,7 +189,7 @@ BEGIN
     motion_count = EXCLUDED.motion_count,
     lamp_on_minutes = EXCLUDED.lamp_on_minutes;
 END;
-$$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- Function to clean up old sensor logs (keep last 30 days)
 CREATE OR REPLACE FUNCTION cleanup_old_logs()
