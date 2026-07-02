@@ -10,7 +10,7 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
     <application
-        android:label="dashboard_eco2"
+        android:label="Raden Mas"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
